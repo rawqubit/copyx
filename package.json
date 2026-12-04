@@ -1,8 +1,17 @@
 {
   "name": "copyx",
   "private": true,
+  "license": "MIT",
+  "description": "Chrome extension that copies the current article, or a PDF, to the clipboard as Markdown.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rawqubit/copyx.git"
+  },
   "scripts": {
     "test": "node --test"
+  },
+  "engines": {
+    "node": "^20.19.0 || ^22.12.0 || >=24.0.0"
   },
   "devDependencies": {
     "jsdom": "^31.0.1",
