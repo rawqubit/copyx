@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Copyx</title>
+    <style>
+      body {
+        margin: 0;
+        color: #1c1c1c;
+        background: #ffffff;
+        font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      main {
+        width: 320px;
+        padding: 20px 20px 18px;
+      }
+      h1 {
+        margin: 0 0 16px;
+        font-size: 18px;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .label {
+        font-weight: 600;
+      }
+      .switch {
+        position: relative;
+        width: 44px;
+        height: 26px;
+        flex: none;
+      }
+      .switch input {
+        position: absolute;
+        opacity: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        cursor: pointer;
+      }
+      .slider {
+        position: absolute;
+        inset: 0;
+        background: #d0d5dd;
+        border-radius: 26px;
+        pointer-events: none;
+      }
+      .slider::before {
+        content: "";
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        left: 3px;
+        top: 3px;
+        background: #ffffff;
+        border-radius: 50%;
+        transition: transform 0.15s ease;
+      }
+      input:checked + .slider {
+        background: #175cd3;
+      }
+      input:checked + .slider::before {
+        transform: translateX(18px);
+      }
+      input:focus-visible + .slider {
+        outline: 2px solid #175cd3;
+        outline-offset: 2px;
+      }
+      p {
+        margin: 10px 0 0;
+        color: #555555;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Copyx</h1>
+      <label class="row">
+        <span class="label" id="copy-pdf-label">Copy PDFs</span>
+        <span class="switch">
+          <input id="copy-pdf" type="checkbox" aria-labelledby="copy-pdf-label">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <p>Off, the button copies the article. On, it also copies the text of a PDF. Right-click the Copyx icon to use this same switch.</p>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>
