@@ -668,21 +668,73 @@ function showToast(message) {
   const el = document.createElement("div");
   el.id = "copyx-toast";
   el.setAttribute("role", "status");
-  el.textContent = message;
-  el.style.position = "fixed";
-  el.style.zIndex = "2147483647";
-  el.style.right = "24px";
-  el.style.bottom = "24px";
-  el.style.maxWidth = "280px";
-  el.style.padding = "10px 14px";
-  el.style.borderRadius = "8px";
-  el.style.background = "#1c1c1c";
-  el.style.color = "#ffffff";
-  el.style.font = "13px/1.4 -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
-  el.style.boxShadow = "0 8px 24px rgba(0,0,0,0.28)";
+  const success = message.startsWith("Copied");
+  el.style.cssText = [
+    "position:fixed",
+    "z-index:2147483647",
+    "right:24px",
+    "bottom:24px",
+    "max-width:320px",
+    "display:flex",
+    "align-items:center",
+    "gap:10px",
+    "padding:11px 16px 11px 12px",
+    "border-radius:10px",
+    "background:#101828",
+    "color:#f9fafb",
+    "font:13.5px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif",
+    "letter-spacing:.1px",
+    "box-shadow:0 12px 32px rgba(16,24,40,.28),0 2px 6px rgba(16,24,40,.16)",
+    "border:1px solid rgba(255,255,255,.08)",
+  ].join(";");
+  el.append(toastIcon(success), document.createTextNode(message));
   document.documentElement.appendChild(el);
+  animateToast(el);
   showToast.timer = setTimeout(() => el.remove(), 2000);
   if (typeof showToast.timer.unref === "function") showToast.timer.unref();
+}
+
+// A status glyph drawn with elements, so the toast text stays exactly the message.
+function toastIcon(success) {
+  const icon = document.createElement("span");
+  icon.setAttribute("aria-hidden", "true");
+  icon.style.cssText = [
+    "width:18px",
+    "height:18px",
+    "flex:none",
+    "border-radius:50%",
+    "position:relative",
+    `background:${success ? "#12b76a" : "#f79009"}`,
+  ].join(";");
+  const marks = success
+    ? ["left:5px;top:3px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)"]
+    : ["left:8px;top:4px;width:2px;height:7px;background:#fff", "left:8px;top:12px;width:2px;height:2px;background:#fff"];
+  for (const mark of marks) {
+    const part = document.createElement("span");
+    part.style.cssText = `position:absolute;${mark}`;
+    icon.appendChild(part);
+  }
+  return icon;
+}
+
+function animateToast(el) {
+  if (typeof el.animate !== "function") return;
+  let reduced = false;
+  try {
+    reduced = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  } catch {
+    reduced = false;
+  }
+  if (reduced) return;
+  el.animate(
+    [
+      { opacity: 0, transform: "translateY(6px)" },
+      { opacity: 1, transform: "translateY(0)", offset: 0.08 },
+      { opacity: 1, offset: 0.82 },
+      { opacity: 0, offset: 1 },
+    ],
+    { duration: 2000, easing: "ease-out" }
+  );
 }
 
 async function writeClipboard(text) {

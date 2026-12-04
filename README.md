@@ -1,20 +1,74 @@
-# Copyx
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.png">
+  <img src="assets/hero-light.png" alt="Copyx turns any article into clean Markdown" width="100%">
+</picture>
 
-A Chrome extension that turns the page you are reading into Markdown on your clipboard.
+<p align="center">
+  <a href="https://github.com/rawqubit/copyx/actions/workflows/test.yml"><img src="https://github.com/rawqubit/copyx/actions/workflows/test.yml/badge.svg" alt="tests"></a>
+  <img src="https://img.shields.io/badge/Chrome-109%2B-175cd3?logo=googlechrome&logoColor=white" alt="Chrome 109+">
+  <img src="https://img.shields.io/badge/Manifest-V3-175cd3" alt="Manifest V3">
+  <img src="https://img.shields.io/badge/tracking-none-067647" alt="No tracking">
+</p>
 
-Click the toolbar icon on any article and Copyx pulls the story out of the page with Mozilla's Readability, converts it to Markdown, embeds the images as data URIs, and copies the whole thing. Turn on PDF mode and the same click extracts the text of a PDF instead.
+Copyx copies the page you are reading as **Markdown**: the story, its structure, and its images, on your clipboard. One click, no account, no server, nothing to build.
 
-No build step, no bundler, no account, no server.
+Paste it into Notion, Obsidian, a ticket, an email, or a file. The headings, lists, quotes, code, tables, and pictures come along.
 
-[![tests](https://github.com/rawqubit/copyx/actions/workflows/test.yml/badge.svg)](https://github.com/rawqubit/copyx/actions/workflows/test.yml)
+## Why you'll want it
 
-## What it does
+- **The article, not the page.** Readability strips the nav, ads, share bars, cookie banners, and comments before anything is copied.
+- **Images survive the paste.** Pictures are embedded in the copy itself, so they still show up in a note or a ticket even when the original site later blocks hotlinking.
+- **Structure is kept.** Headings stay headings, lists stay lists, tables stay tables, and code fences get a fence long enough for their own backticks.
+- **It works on PDFs too.** Flip one switch and the same click pulls the text out of a PDF, up to 150 pages.
+- **It stays on your machine.** No analytics, no account, no upload. The only network requests are for the images and PDFs the copy itself needs.
 
-- Copies the article body, not the chrome around it, and drops nav, ads, share bars, and comment sections.
-- Keeps structure: headings, nested lists, blockquotes, code fences, and tables survive as Markdown.
-- Embeds images directly, so a paste into Notion, Obsidian, or a ticket keeps the pictures. Pages that block hotlinking usually still work because Copyx tries the page's own credentials and can re-encode an image the browser has already drawn.
-- Adds the page URL, without the `#fragment`, at the end so the copy is traceable.
-- Reads PDFs on request, through pdf.js, using the same Markdown shape.
+## See it
+
+Click the Copyx icon on a page:
+
+<p align="center">
+  <img src="assets/copied.png" alt="An article page with the Copyx toast reading Copied" width="100%">
+  <br>
+  <em>The badge flashes green and the page confirms the copy.</em>
+</p>
+
+Paste anywhere:
+
+<p align="center">
+  <img src="assets/note.png" alt="The copied article pasted into a notes app as Markdown" width="520">
+  <br>
+  <em>The pasted note: same title, text, list, quote, and image, with no page furniture.</em>
+</p>
+
+## Install
+
+Copyx needs **Chrome 109+**. It is not on the Chrome Web Store, so it loads unpacked, which takes about a minute:
+
+1. Clone this repository.
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and pick the repository folder, the one holding `manifest.json`.
+4. Pin Copyx to the toolbar.
+
+There is no build step and nothing to install. After editing anything under `src/` or `vendor/`, press the reload arrow on the Copyx card in `chrome://extensions`.
+
+To copy local HTML and PDF files, open Copyx's **Details** page in `chrome://extensions` and enable **Allow access to file URLs**.
+
+## Use
+
+**Articles.** Click the Copyx icon. A green **OK** badge and a **Copied** toast mean it worked. Paste anywhere.
+
+**PDFs.** PDF mode is off by default, since a PDF page has no article to read. Turn it on from either place:
+
+- Right-click the Copyx icon and check **Copy PDFs**.
+- Open the options page and use the **Copy PDFs** switch.
+
+<p align="center">
+  <img src="assets/options.png" alt="The Copyx options page in light and dark themes" width="720">
+</p>
+
+With PDF mode on, click the icon on a PDF. Copyx fetches the file, reads up to 150 pages with pdf.js, and copies the text with the document title (from the PDF metadata, or the file name) as a Markdown heading. Behind a login it usually still works, because Copyx retries the download with the browser's cookies. Normal articles copy exactly as before.
+
+**Failures.** A red **!** badge and a changed tooltip mean the click did not copy, and the tooltip or toast says why: `Can't copy this page` for a page Chrome will not let an extension script (`chrome://` pages, the Web Store, other extensions), or `Couldn't read this PDF` for a file that could not be fetched or has no text layer.
 
 ## Example
 
@@ -53,35 +107,10 @@ Bookings reopen a week before the first sailing.
 https://theledger.example/harbor-reopens
 ````
 
-That is the shape of a real copy: the converter in `src/extract.js` produces this text for a page like that one, and the image line holds the picture's bytes once embedding finishes. The data URI is shortened here.
+The converter in `src/extract.js` produces this shape for a page like that one; the base64 image payload is shortened here. A real copy carries the picture's bytes, which is why the pasted note above still shows the photo.
 
-## Install
-
-Copyx needs Chrome 109 or newer, because the PDF path uses the offscreen API. It is not on the Chrome Web Store, so it loads unpacked:
-
-1. Clone this repository.
-2. Open `chrome://extensions` and turn on **Developer mode**.
-3. Click **Load unpacked** and select the repository folder, the one holding `manifest.json`.
-4. Pin Copyx to the toolbar.
-
-There is nothing to install and nothing to compile. After editing anything under `src/` or `vendor/`, press the reload arrow on the Copyx card in `chrome://extensions`.
-
-To copy local HTML and PDF files, open Copyx's **Details** page in `chrome://extensions` and enable **Allow access to file URLs**. Chrome will not let the extension script a `file://` page otherwise.
-
-## Use
-
-**Articles.** Click the Copyx icon. The badge flashes a green **OK** and a small toast in the corner says **Copied**. Paste anywhere.
-
-**PDFs.** PDF mode is off by default, because a PDF page has no article to read. Turn it on in either place:
-
-- Right-click the Copyx icon and check **Copy PDFs**.
-- Open the extension's options page and use the **Copy PDFs** switch.
-
-With PDF mode on, click the icon on a PDF. Copyx fetches the file, pulls the text out of up to 150 pages, and copies it with the document title (from the PDF metadata, or the file name) as a Markdown heading. A PDF behind a login usually still works, since Copyx retries the download with the browser's cookies. With the switch off, a normal article copies exactly as before.
-
-**Failures.** A red **!** badge and a changed tooltip mean the click did not copy, and the tooltip or toast says why: `Can't copy this page` for a page Chrome will not let an extension script (`chrome://` pages, the Web Store, other extensions), or `Couldn't read this PDF` for a file that could not be fetched or has no text layer.
-
-## Output format
+<details>
+<summary><b>Output format</b></summary>
 
 | Page element | Markdown |
 | --- | --- |
@@ -96,6 +125,29 @@ With PDF mode on, click the icon on a PDF. Copyx fetches the file, pulls the tex
 | Page URL | Last line, `#fragment` removed |
 
 Links and emphasis are flattened to their text: the output carries structure, not inline formatting.
+
+</details>
+
+## Privacy
+
+Copyx has no server and no telemetry. Your clipboard contents never leave the machine, and the only thing it stores is the Copy PDFs switch. The network requests are only the ones the job needs: the images referenced by the article, and the PDF you asked it to read, both from the site that serves them. Local and private addresses are refused outright.
+
+<details>
+<summary><b>Permissions, and why each one is there</b></summary>
+
+| Permission | Why Copyx needs it |
+| --- | --- |
+| `activeTab` | Read the page you clicked on, without standing access to browsing history |
+| `scripting` | Inject Readability and the extractor into that page |
+| `clipboardWrite` | Put the Markdown on your clipboard |
+| `storage` | Remember the Copy PDFs switch |
+| `contextMenus` | The right-click toggle on the toolbar icon |
+| `offscreen` | Run the PDF reader and clipboard writer in a document with no window |
+| `host_permissions` (`http`, `https`) | Fetch article images and PDFs from the sites that serve them |
+
+The host permissions are broad because image and PDF hosts rarely match the page host. They are used for fetching only; pages are read through the click that grants `activeTab`.
+
+</details>
 
 ## How it works
 
@@ -119,24 +171,6 @@ flowchart LR
 
 **Guards.** Every fetch path refuses non-public addresses, so a page cannot use Copyx to reach `localhost`, a router, or a link-local metadata endpoint. Downloads are capped: 30 MB per PDF, 8 MB per image, 40 images per article. Images are scaled to a 1024 px longest edge and re-encoded as JPEG, or as PNG when the source was PNG or GIF, which keeps the clipboard payload sane.
 
-## Permissions
-
-| Permission | Why Copyx needs it |
-| --- | --- |
-| `activeTab` | Read the page you clicked on, without standing access to browsing history |
-| `scripting` | Inject Readability and the extractor into that page |
-| `clipboardWrite` | Put the Markdown on your clipboard |
-| `storage` | Remember the Copy PDFs switch |
-| `contextMenus` | The right-click toggle on the toolbar icon |
-| `offscreen` | Run the PDF reader and clipboard writer in a document with no window |
-| `host_permissions` (`http`, `https`) | Fetch article images and PDFs from the sites that serve them |
-
-The host permissions are broad because image and PDF hosts rarely match the page host. They are used for fetching only; pages are read through the click that grants `activeTab`.
-
-## Privacy
-
-Copyx has no server and no telemetry. Your clipboard contents never leave the machine, and the only thing it stores is the Copy PDFs switch. The network requests are only the ones the job needs: the images referenced by the article, and the PDF you asked it to read, both from the site that serves them. Local and private addresses are refused outright.
-
 ## Development
 
 ```bash
@@ -145,6 +179,9 @@ npm test
 ```
 
 `npm test` runs the suite in `tests/` with Node's built-in test runner: 43 tests covering manifest shape, toolbar-click flow, badge behaviour, PDF dispatch and URL guards, Markdown conversion, image embedding, and a real PDF parsed by the vendored pdf.js. There is no lint step and no build step; the extension is the source tree. CI runs the same `npm ci && npm test` on every push to `main` and every pull request.
+
+<details>
+<summary><b>Repository map</b></summary>
 
 | Path | Role |
 | --- | --- |
@@ -157,8 +194,11 @@ npm test
 | `vendor/Readability.js` | Mozilla Readability, injected into pages on demand |
 | `vendor/pdfjs/` | pdf.js build, worker, and character maps |
 | `tests/` | Node test suite, with jsdom standing in for the page |
+| `assets/` | The images used by this README |
 
 The vendored libraries are checked in on purpose, since a packed extension cannot fetch them at runtime. `pdfjs-dist` is pinned in `devDependencies` at the version that produced `vendor/pdfjs/` (4.10.38), so the provenance of that copy is visible in the lockfile.
+
+</details>
 
 ## Limits
 
