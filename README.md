@@ -8,6 +8,7 @@
   <img src="https://img.shields.io/badge/Chrome-109%2B-175cd3?logo=googlechrome&logoColor=white" alt="Chrome 109+">
   <img src="https://img.shields.io/badge/Manifest-V3-175cd3" alt="Manifest V3">
   <img src="https://img.shields.io/badge/tracking-none-067647" alt="No tracking">
+  <img src="https://img.shields.io/badge/license-MIT-067647" alt="MIT license">
 </p>
 
 Copyx copies the page you are reading as **Markdown**: the story, its structure, and its images, on your clipboard. One click, no account, no server, nothing to build.
@@ -195,6 +196,7 @@ npm test
 | `vendor/pdfjs/` | pdf.js build, worker, and character maps |
 | `tests/` | Node test suite, with jsdom standing in for the page |
 | `assets/` | The images used by this README |
+| `LICENSE` | MIT |
 
 The vendored libraries are checked in on purpose, since a packed extension cannot fetch them at runtime. `pdfjs-dist` is pinned in `devDependencies` at the version that produced `vendor/pdfjs/` (4.10.38), so the provenance of that copy is visible in the lockfile.
 
@@ -216,4 +218,4 @@ Copyx vendors two Mozilla libraries, both Apache-2.0:
 - [Readability.js](https://github.com/mozilla/readability), used to find and isolate the article.
 - [pdf.js](https://github.com/mozilla/pdf.js) 4.10.38, used to read PDF text.
 
-Those two keep their own licenses. The rest of the repository has no declared license yet.
+Those two keep their own licenses. Copyx itself is released under the MIT license.
